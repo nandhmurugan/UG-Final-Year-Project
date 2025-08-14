@@ -1,0 +1,46 @@
+{% include 'worker_header.html' %}
+<div class="card">
+
+    <div class="card-body">
+        <div class="card-title">
+            <h3 class=" title-2">Update Status</h3>
+        </div>
+       
+        {% if messages %}
+            {% for i in messages %}
+                <div class="alert alert-success">{{i}}</div>
+            {% endfor %}
+        {% endif %}
+        <form action="" method="post" novalidate="novalidate">  {% csrf_token %}
+          {% for i in  ids %}
+            <div class="form-group ">
+                <label  class="control-label mb-1">Status<span style="color: red;">*</span></label>
+                <select name="status" class="form-control">
+                    <option value="">Update Status</option>
+                    <option value="finish">Finished Work</option>
+                    <option value="pending"> Work Pending</option>
+                </select> 
+                
+            </div>
+            <div class="form-group">
+                <label  class="control-label mb-1">Message <span style="color: red;">*</span></label>
+                <textarea name="msg" class="form-control">{{i.msg}}</textarea>
+                
+            </div>
+            <div class="form-group ">
+                <label  class="control-label mb-1">Payment Status<span style="color: red;">*</span></label>
+                <select name="payment" class="form-control">
+                    <option value="">Update Status</option>
+                    <option value="paid" >Paid</option>
+                    <option value="notpaid">Not Paid</option>
+                </select> 
+                
+            </div>
+            <div>
+               <input type="submit"  value="Update Status" class="btn btn-info " style="padding: 10px;font-size: 15px;">
+            </div>
+            {% endfor %}
+        </form>
+    </div>
+</div>
+{% include 'footer.html'%}

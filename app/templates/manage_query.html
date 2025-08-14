@@ -1,0 +1,46 @@
+{% include 'public_header.html' %}
+
+<div class="table-responsive table-responsive-data2">
+    <table class="table table-data2">
+        <thead>
+            <tr>
+                <th>Company Name</th>
+                <th>Vehicle type</th>
+                <th>Model Name</th>
+                <th>Location</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Option</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for form in ids %}
+            <tr class="tr-shadow">
+                <td>
+                    <span class= " status--process"> {{ form.company_id }} </span> <br>
+                </td>
+                <td class="desc">{{ form.v_type }}</td>
+                
+                <td>
+                    <span> {{ form.model_name}} </span>
+                </td> 
+                <td>
+                    <span> {{ form.addr}} </span>
+                </td> 
+                <td>
+                    <span> {{ form.msg}} </span>
+                </td> 
+                <td>
+                    <span> {{ form.date}} </span>
+                </td>                                                
+                <td>
+                   <a href="{% url 'view_mech_status' pk=form.id %}" class="btn btn-primary">View Status </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr class=" alert alert-danger "> No Query </tr>
+            {% endfor %} 
+        </tbody>
+    </table>
+</div>
+{% include 'footer.html' %}
